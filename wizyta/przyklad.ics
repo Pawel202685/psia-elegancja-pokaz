@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Psia Elegancja by Angelika//Wizyty//PL
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:a7f338dbccee94604e59233f3fd7eee3@psia-elegancja
+DTSTAMP:20261214T111146Z
+DTSTART:20261221T080000Z
+DTEND:20261221T103000Z
+SUMMARY:Psia Elegancja: Figa
+DESCRIPTION:Cena: ok. 140 zł\nCena jest orientacyjna i może ulec zmianie.
+  Zależy od stanu sierści\, wielkości pupila i jego indywidualnych potrz
+ eb.\nTelefon salonu: 530 562 486
+END:VEVENT
+END:VCALENDAR

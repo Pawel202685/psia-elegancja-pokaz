@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umów wizytę | Psia Elegancja by Angelika</title>
+<meta name="description" content="Wybierz wolny termin i wyślij prośbę o wizytę w salonie pielęgnacji psów i kotów Psia Elegancja by Angelika.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Psia Elegancja by Angelika">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Umów wizytę | Psia Elegancja by Angelika">
+<meta property="og:description" content="Wybierz wolny termin i wyślij prośbę o wizytę w salonie pielęgnacji psów i kotów Psia Elegancja by Angelika.">
+<meta property="og:url" content="https://pawel202685.github.io/psia-elegancja-pokaz/rezerwacja/">
+<meta property="og:image" content="https://pawel202685.github.io/psia-elegancja-pokaz/assets/udostepnianie.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Psia Elegancja by Angelika, salon pielęgnacji psów i kotów">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14110d">
+<link rel="icon" href="/psia-elegancja-pokaz/assets/ikona-96.png?v=1797246706" type="image/png" sizes="96x96">
+<link rel="icon" href="/psia-elegancja-pokaz/assets/ikona.svg?v=1797246706" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/psia-elegancja-pokaz/assets/ikona-180.png?v=1797246706">
+<meta name="apple-mobile-web-app-title" content="Psia Elegancja">
+<link rel="preload" href="/psia-elegancja-pokaz/assets/fonty/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/psia-elegancja-pokaz/assets/fonty/pinyon-script-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/psia-elegancja-pokaz/assets/css/baza.css?v=1797246706">
+<link rel="stylesheet" href="/psia-elegancja-pokaz/assets/css/strona.css?v=1797246706">
+<script src="/psia-elegancja-pokaz/assets/js/pokaz.js?v=1797246628" defer></script>
+<script src="/psia-elegancja-pokaz/assets/js/strona.js?v=1797246706" defer></script>
+<script src="/psia-elegancja-pokaz/assets/js/rasy.js?v=1797246706" defer></script>
+<script src="/psia-elegancja-pokaz/assets/js/rezerwacja.js?v=1797246706" defer></script>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<p class="draft"><strong>Wersja pokazowa.</strong> Rezerwacja niczego nie wysyła do salonu. Gwiazdka (<span class="sample">*</span>) oznacza dane przykładowe.<br>Przykładowe maile: <a href="/psia-elegancja-pokaz/maile/potwierdzenie.html">potwierdzenie</a>, <a href="/psia-elegancja-pokaz/maile/przypomnienie.html">przypomnienie</a>, <a href="/psia-elegancja-pokaz/maile/plan-dnia.html">plan dnia dla salonu</a></p>
+<header class="top">
+  <div class="top-in">
+        <a class="brand" href="/psia-elegancja-pokaz/">Psia Elegancja</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Główne menu">
+      <a href="/psia-elegancja-pokaz/#cennik">Cennik</a>
+      <a href="/psia-elegancja-pokaz/#jak-to-dziala">Jak umówić wizytę</a>
+      <a href="/psia-elegancja-pokaz/#galeria">Galeria</a>
+      <a href="/psia-elegancja-pokaz/poradnik/">Poradnik</a>
+      <a href="/psia-elegancja-pokaz/#kontakt">Kontakt</a>
+      <a class="btn btn-line" href="/psia-elegancja-pokaz/rezerwacja/">Umów wizytę</a>
+    </nav>
+  </div>
+</header>
+<main id="tresc">
+    <div class="page">
+  <div id="rezerwacja">
+    <h1>Umów wizytę</h1>
+    <p class="page-lead">Wyślij prośbę o termin. Wizyta będzie umówiona, gdy salon potwierdzi ją mailem. Wolisz zadzwonić? <a href="tel:+48530562486">530 562 486</a></p>
+    <noscript><p class="form-error">Kalendarz wymaga włączonej obsługi JavaScript. Termin umówisz też telefonicznie: <a href="tel:+48530562486">530 562 486</a>.</p></noscript>
+
+    <div class="booking" id="kroki" hidden>
+      <form id="formularz" method="post" action="/psia-elegancja-pokaz/api/rezerwacja/" novalidate>
+        <ol class="progress" aria-label="Kroki rezerwacji">
+          <li>Pupil</li>
+          <li>Sierść i zachowanie</li>
+          <li>Termin</li>
+          <li>Kontakt</li>
+        </ol>
+        <p class="form-error" id="blad-ogolny" role="alert" hidden></p>
+
+        <fieldset class="step">
+          <legend tabindex="-1">Kogo mamy wypielęgnować?</legend>
+                  <fieldset class="field" data-field="species">
+          <legend>Pies czy kot?</legend>
+          <div class="options">
+                        <label><input type="radio" name="species" value="dog" checked><span>Pies</span></label>
+                        <label><input type="radio" name="species" value="cat"><span>Kot</span></label>
+                      </div>
+          <p class="error" id="blad-species"></p>
+        </fieldset>
+              <div class="field" data-field="pet_name">
+            <label for="pupil">Imię pupila</label>
+            <input id="pupil" type="text" name="pet_name" maxlength="60" autocomplete="off">
+            <p class="error" id="blad-pet_name"></p>
+          </div>
+          <div class="field" data-field="breed">
+            <div id="rasa-psa">
+              <label for="rasa">Rasa</label>
+              <p class="tip" id="rasa-opis">Zacznij pisać i wybierz z listy. Jeśli rasy nie ma, wpisz ją lub słowo „mieszaniec”.</p>
+              <div class="combo">
+                <input id="rasa" type="text" name="breed" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lista-ras"
+                       autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" value="">
+                <ul id="lista-ras" role="listbox" aria-label="Pasujące rasy" hidden></ul>
+              </div>
+            </div>
+            <div id="rasa-kota" hidden>
+              <label for="rasa-kot">Rasa kota (opcjonalnie)</label>
+              <input id="rasa-kot" type="text" name="breed" maxlength="80" autocomplete="off" disabled>
+            </div>
+            <p class="error" id="blad-breed"></p>
+          </div>
+          <div class="field" data-field="weight">
+            <label for="waga">Waga w kilogramach <span id="waga-opcja">(opcjonalnie)</span></label>
+            <p class="tip">Jest potrzebna do wyceny kota, mieszańca i rasy spoza cennika.</p>
+            <input id="waga" class="short" type="text" name="weight" inputmode="decimal" maxlength="8" autocomplete="off">
+            <p class="error" id="blad-weight"></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" hidden>
+          <legend tabindex="-1">Sierść i zachowanie</legend>
+                  <fieldset class="field" data-field="matting">
+          <legend>Czy są kołtuny?</legend>
+          <div class="options">
+                        <label><input type="radio" name="matting" value="none"><span>Nie</span></label>
+                        <label><input type="radio" name="matting" value="some"><span>Trochę</span></label>
+                        <label><input type="radio" name="matting" value="lots"><span>Dużo</span></label>
+                        <label><input type="radio" name="matting" value="unknown"><span>Nie wiem</span></label>
+                      </div>
+          <p class="error" id="blad-matting"></p>
+        </fieldset>
+                      <fieldset class="field" data-field="last_groom">
+          <legend>Kiedy była ostatnia wizyta u groomera?</legend>
+          <div class="options">
+                        <label><input type="radio" name="last_groom" value="recent"><span>W ciągu ostatnich 2 miesięcy</span></label>
+                        <label><input type="radio" name="last_groom" value="months"><span>2–6 miesięcy temu</span></label>
+                        <label><input type="radio" name="last_groom" value="long"><span>Ponad pół roku temu</span></label>
+                        <label><input type="radio" name="last_groom" value="never"><span>To będzie pierwszy raz</span></label>
+                      </div>
+          <p class="error" id="blad-last_groom"></p>
+        </fieldset>
+                      <fieldset class="field" data-field="behaviour">
+          <legend>Jak pupil znosi pielęgnację?</legend>
+          <div class="options">
+                        <label><input type="radio" name="behaviour" value="calm"><span>Spokojnie</span></label>
+                        <label><input type="radio" name="behaviour" value="nervous"><span>Boi się lub denerwuje</span></label>
+                        <label><input type="radio" name="behaviour" value="bites"><span>Może ugryźć lub podrapać</span></label>
+                        <label><input type="radio" name="behaviour" value="unknown"><span>Nie wiem</span></label>
+                      </div>
+          <p class="error" id="blad-behaviour"></p>
+        </fieldset>
+              <div class="field" data-field="notes">
+            <label for="uwagi">Zdrowie i uwagi (opcjonalnie)</label>
+            <p class="tip">Na przykład wiek, choroby, alergie, leki, czułe miejsca lub wymarzona fryzura.</p>
+            <textarea id="uwagi" name="notes" maxlength="1000"></textarea>
+            <p class="error" id="blad-notes"></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" hidden>
+          <legend tabindex="-1">Wybierz termin</legend>
+          <div class="field" data-field="date">
+            <div class="calendar">
+              <div class="calendar-head">
+                <button type="button" id="poprzedni" aria-label="Poprzedni miesiąc">‹</button>
+                <span id="miesiac" aria-live="polite"></span>
+                <button type="button" id="nastepny" aria-label="Następny miesiąc">›</button>
+              </div>
+              <div class="calendar-grid" id="dni"></div>
+              <p class="calendar-status" id="stan" role="status"></p>
+              <button type="button" class="btn btn-quiet" id="ponow" hidden>Spróbuj ponownie</button>
+            </div>
+            <input type="hidden" name="date">
+            <p class="error" id="blad-date"></p>
+          </div>
+          <fieldset class="field times" data-field="time">
+            <legend class="hidden">Godzina</legend>
+            <div id="godziny" hidden></div>
+            <p class="error" id="blad-time"></p>
+          </fieldset>
+        </fieldset>
+
+        <fieldset class="step" hidden>
+          <legend tabindex="-1">Twoje dane kontaktowe</legend>
+          <div class="field" data-field="owner_name">
+            <label for="klient">Imię i nazwisko</label>
+            <input id="klient" type="text" name="owner_name" maxlength="80" autocomplete="name">
+            <p class="error" id="blad-owner_name"></p>
+          </div>
+          <div class="two">
+            <div class="field" data-field="phone">
+              <label for="telefon">Telefon</label>
+              <input id="telefon" type="tel" name="phone" maxlength="24" autocomplete="tel">
+              <p class="error" id="blad-phone"></p>
+            </div>
+            <div class="field" data-field="email">
+              <label for="email">E-mail</label>
+              <input id="email" type="email" name="email" maxlength="120" autocomplete="email">
+              <p class="error" id="blad-email"></p>
+            </div>
+          </div>
+          <div class="trap" aria-hidden="true">
+            <label for="dodatkowe">Nie wypełniaj tego pola</label>
+            <input id="dodatkowe" type="text" name="extra_info" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field" data-field="accept">
+            <label class="check" for="zgoda">
+              <input id="zgoda" type="checkbox" name="accept" value="1">
+              <span>Rozumiem, że to prośba o termin, a cena jest orientacyjna i może ulec zmianie.</span>
+            </label>
+            <p class="error" id="blad-accept"></p>
+          </div>
+          <p>Danych użyjemy do obsługi wizyty i przypomnienia o niej. Więcej w <a href="/psia-elegancja-pokaz/prywatnosc/" target="_blank">polityce prywatności</a>.</p>
+        </fieldset>
+
+        <div class="step-nav">
+          <button type="button" class="btn btn-quiet" id="wstecz" hidden>Wstecz</button>
+          <button type="submit" class="btn btn-ink" id="dalej">Dalej</button>
+        </div>
+      </form>
+
+      <aside class="summary" aria-label="Podsumowanie wizyty">
+        <h2>Twoja wizyta</h2>
+        <dl>
+          <div><dt>Pupil</dt><dd id="p-pupil">–</dd></div>
+          <div><dt>Cena</dt><dd id="p-cena" class="summary-price is-text">–</dd></div>
+          <div><dt>Czas wizyty</dt><dd id="p-czas">–</dd></div>
+          <div><dt>Termin</dt><dd id="p-termin">–</dd></div>
+        </dl>
+        <p>Cena jest orientacyjna i może ulec zmianie. Zależy od stanu sierści, wielkości pupila i jego indywidualnych potrzeb.</p>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="dane-rezerwacji">{"breeds":[{"name":"York","price":120,"minutes":120,"aliases":["yorkshire terrier","yorkshire","yorki","jork"],"coat":"dluga"},{"name":"York biewer","price":120,"minutes":120,"aliases":["biewer","biewer terrier","biewer yorkshire terrier"],"coat":"dluga"},{"name":"Shih tzu","price":140,"minutes":150,"aliases":["shihtzu","shi tzu","shitzu","szih tzu","sitzu"],"coat":"dluga"},{"name":"Maltańczyk","price":140,"minutes":150,"aliases":["maltese","maltan"],"coat":"dluga"},{"name":"Sznaucer miniaturowy","price":140,"minutes":150,"aliases":["schnauzer miniaturowy","sznaucer mini","miniaturka sznaucera"],"coat":"szorstka"},{"name":"West highland white terrier","price":140,"minutes":150,"aliases":["westie","west","west terrier","west highland"],"coat":"szorstka"},{"name":"Bolończyk","price":140,"minutes":150,"aliases":["bolognese","bichon bolognese"],"coat":"kedzierzawa"},{"name":"Bichon frise","price":140,"minutes":150,"aliases":["biszon frize"],"coat":"kedzierzawa"},{"name":"Pudel miniaturowy","price":140,"minutes":150,"aliases":["pudel mini","pudelek miniaturowy"],"coat":"kedzierzawa"},{"name":"Maltipoo","price":140,"minutes":150,"aliases":["maltipu","malti poo"],"coat":"kedzierzawa"},{"name":"Hawańczyk","price":140,"minutes":150,"aliases":["havanese","bichon hawański"],"coat":"dluga"},{"name":"Sznaucer średni","price":150,"minutes":180,"aliases":["schnauzer średni"],"coat":"szorstka"},{"name":"Cockapoo","price":150,"minutes":180,"aliases":["cocapoo","kokapu","cocker poo"],"coat":"kedzierzawa"},{"name":"Cavapoo","price":150,"minutes":180,"aliases":["cavapu","kawapu","cava poo"],"coat":"kedzierzawa"},{"name":"Pudel średni","price":170,"minutes":180,"aliases":[],"coat":"kedzierzawa"},{"name":"Cocker spaniel","price":170,"minutes":180,"aliases":["cocker","koker","koker spaniel"],"coat":"jedwabista"},{"name":"Szpic miniaturowy","price":140,"minutes":120,"aliases":["pomeranian","pomeranek","szpic mini","szpic pomeranian"],"coat":"podszerstek"},{"name":"Cavalier king charles spaniel","price":170,"minutes":150,"aliases":["cavalier","cavalier king","king charles","king charles spaniel","kawalier"],"coat":"jedwabista"},{"name":"Pekińczyk","price":140,"minutes":150,"aliases":["pekinese"],"coat":"podszerstek"},{"name":"Samojed","price":300,"minutes":240,"aliases":["samoyed"],"coat":"podszerstek"},{"name":"Alaskan malamute","price":300,"minutes":240,"aliases":["malamut","alaskan malamut","malamute"],"coat":"podszerstek"},{"name":"Owczarek środkowoazjatycki","price":300,"minutes":240,"aliases":["azjata","alabaj","ałabaj"],"coat":"podszerstek"},{"name":"Owczarek niemiecki","price":280,"minutes":210,"aliases":["owczarek niemiecki długowłosy"],"coat":"podszerstek"},{"name":"Owczarek niemiecki krótkowłosy","price":250,"minutes":210,"aliases":[],"coat":"krotka"},{"name":"Owczarek belgijski malinois","price":250,"minutes":210,"aliases":["belgijski malinois","malinois","malinua"],"coat":"krotka"},{"name":"Border collie","price":250,"minutes":210,"aliases":[],"coat":"podszerstek"},{"name":"Owczarek podhalański","price":280,"minutes":240,"aliases":["podhalan"],"coat":"podszerstek"},{"name":"Berneński pies pasterski","price":280,"minutes":240,"aliases":["berneńczyk","bernanski pies pasterski","berneński"],"coat":"podszerstek"},{"name":"Siberian husky","price":280,"minutes":240,"aliases":["husky","syberian husky","husky syberyjski","haski"],"coat":"podszerstek"},{"name":"Golden retriever","price":250,"minutes":240,"aliases":["golden","goldenka"],"coat":"podszerstek"},{"name":"Akita japońska","price":250,"minutes":240,"aliases":["akita inu"],"coat":"podszerstek"},{"name":"Labrador","price":230,"minutes":210,"aliases":["labrador retriever","labek"],"coat":"krotka"},{"name":"Bokser","price":230,"minutes":210,"aliases":["boxer"],"coat":"krotka"},{"name":"Wyżeł niemiecki","price":230,"minutes":210,"aliases":["wyżeł niemiecki krótkowłosy"],"coat":"krotka"}],"slotsUrl":"\/psia-elegancja-pokaz\/api\/terminy\/","homeUrl":"\/psia-elegancja-pokaz\/","guideUrl":"\/psia-elegancja-pokaz\/poradnik\/#przed-wizyta","phone":"530 562 486","firstMonth":"2026-12","lastMonth":"2027-02"}</script>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-name">Psia Elegancja <span>by Angelika</span></p>
+    <p>Radomyśl nad Sanem<span class="sample" title="Dane przykładowe, do potwierdzenia przez salon">*</span><br>Telefon: <a href="tel:+48530562486">530 562 486</a></p>
+    <p><a href="/psia-elegancja-pokaz/rezerwacja/">Umów wizytę</a><br><a href="/psia-elegancja-pokaz/poradnik/">Poradnik</a><br><a href="/psia-elegancja-pokaz/prywatnosc/">Polityka prywatności</a></p>
+  </div>
+</footer>
+</body>
+</html>
+    
